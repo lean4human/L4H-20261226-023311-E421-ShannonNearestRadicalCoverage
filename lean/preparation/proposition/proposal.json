@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(1) = 1, a(2) = 2",
+      "id": "seeds",
+      "lean_fragment": "a 1 = 1 ∧ a 2 = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n > 2",
+      "id": "start",
+      "lean_fragment": "3 ≤ n → n ≤ N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an unused number",
+      "id": "unused",
+      "lean_fragment": "0 < x ∧ (∀ j : ℕ, 1 ≤ j → j < n → a j ≠ x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "shares a factor with a(n-1)",
+      "id": "common",
+      "lean_fragment": "1 < Nat.gcd x (a (n - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "rad(k) = A007947(k)",
+      "id": "radical",
+      "lean_fragment": "∏ p ∈ (u * v).primeFactors, p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has not previously occurred",
+      "id": "previous",
+      "lean_fragment": "∀ j : ℕ, 1 ≤ j → j + 1 < n → edgeRad x (a (n - 1)) ≠ edgeRad (a j) (a (j + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "as close as possible to a(n-1)",
+      "id": "choice",
+      "lean_fragment": "∀ x : ℕ, radicalOption a n x →\n      Nat.dist (a n) (a (n - 1)) < Nat.dist x (a (n - 1)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the smaller is chosen",
+      "id": "tie",
+      "lean_fragment": "Nat.dist (a n) (a (n - 1)) = Nat.dist x (a (n - 1)) ∧ a n ≤ x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all numbers",
+      "id": "all",
+      "lean_fragment": "∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, 1 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "eventually appear",
+      "id": "reach",
+      "lean_fragment": "∃ a : ℕ → ℕ, nearestRadicalPrefix a n ∧ a n = m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5cf6cc3769a96c607e8782dc046ca3905707d2c1",
+  "reading": {
+    "en": {
+      "contribution": "Every positive integer needs a finite arrival time under the distance rule.",
+      "credit": "Scott R. Shannon asked this question. Sudharsan Rajendiran stated the related least eligible rule in Lean and JohannesDav solved that version.",
+      "motivation": "The rule can pass over a smaller eligible integer in favour of a closer one. Can it keep passing over the same integer forever?",
+      "statement": "Does every positive integer eventually occur in Shannon’s sequence choosing the nearest unused number that shares a nontrivial factor with the previous term and gives a new radical of their product?",
+      "title": "Does Shannon’s nearest unused sequence with distinct adjacent product radicals reach every positive integer"
+    },
+    "zh": {
+      "contribution": "需要确定在就近选数规则下，每个正整数是否都有有限的首次出现位置。",
+      "credit": "Scott R. Shannon 提出此问。Sudharsan Rajendiran 用 Lean 写出了另一种每次选最小合格数的规则，JohannesDav 解决了那个版本。",
+      "motivation": "规则可能跳过一个较小的合格数，优先选取距离更近的数。某个整数会不会一直被跳过？",
+      "statement": "香农的数列每次选择离前项最近的未用正整数，要求它与前项有非平凡公因子，且两者乘积的根基未曾出现。每个正整数最终都会出现吗？",
+      "title": "香农相邻乘积根基互异的就近选数数列能否遍历所有正整数"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-023311-E421-ShannonNearestRadicalCoverage",
+  "review_scope": {
+    "boundary_cases": "Both seeds count. The position may depend on the requested integer and has no prescribed upper bound.",
+    "correspondence": {
+      "conclusion": "Every positive integer ends some valid finite prefix.",
+      "correspondence": "Only the chosen prefix is needed to witness an occurrence. The strict distance comparison and the smaller value at equality make all prefixes agree where they overlap. The two seeds are also valid witnesses.",
+      "definitions": "Positive indices and values. A candidate is unused, shares a nontrivial factor with the preceding value and introduces a new product radical. Distance from the preceding value is minimized before the candidate itself.",
+      "hypotheses": "Start with $a(1)=1$ and $a(2)=2$. Write $\\operatorname{rad}(t)$ for the product of the distinct prime divisors of $t$. At step $n\\ge3$ put $u=a(n-1)$. Among unused positive integers $x$ with $\\gcd(x,u)>1$ and\n$$\\operatorname{rad}(xu)\\ne\\operatorname{rad}(a(j)a(j+1))\\quad(1\\le j\\le n-2),$$\nchoose one minimizing $|x-u|$. In a tie choose the smaller integer.",
+      "reviewer": "site-review-GOZLksJft5VcYtcb8ajKFERWsB3QwxvCenVfjIuY87o",
+      "scope": "Both seeds count. The position may depend on the requested integer and has no prescribed upper bound.",
+      "source_statement": "Does every positive integer eventually occur in Shannon’s sequence choosing the nearest unused number that shares a nontrivial factor with the previous term and gives a new radical of their product?"
+    },
+    "dependencies": "Positive integers, prime factors, finite products, greatest common divisors, natural distance and lists.",
+    "domains": "Positive indices and values. A candidate is unused, shares a nontrivial factor with the preceding value and introduces a new product radical. Distance from the preceding value is minimized before the candidate itself.",
+    "nonvacuity": "A fresh prime larger than all values in the prefix times the preceding term gives an eligible candidate. Its new prime divisor distinguishes its product radical. The previous value is at least two after the seeds. The finite prefix predicate fixes the smaller value in each tie.",
+    "preparer": "site-publication-5cf6cc3769a96c607e8782dc046ca3905707d2c1",
+    "reviewer": "site-review-GOZLksJft5VcYtcb8ajKFERWsB3QwxvCenVfjIuY87o",
+    "source_sha256": "80e7962a463e984411dcadaf420029d63d3b46ad783001f7bc6e4dc61c408dae",
+    "target_digest": "8b1145d05250e85fb7f71c662e5a88ebed3b356760234df434d928afacb3619b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Scott R. Shannon"
+    ],
+    "locator": "Scott R. Shannon, OEIS A394421, revision eight, lines five through seven, the question about eventual coverage.",
+    "path": "README.md",
+    "prior_credit": "Scott R. Shannon asked this question. Sudharsan Rajendiran stated the related least eligible rule in Lean and JohannesDav solved that version.",
+    "revision": "5cf6cc3769a96c607e8782dc046ca3905707d2c1",
+    "sha256": "80e7962a463e984411dcadaf420029d63d3b46ad783001f7bc6e4dc61c408dae"
+  },
+  "source_digest": "80e7962a463e984411dcadaf420029d63d3b46ad783001f7bc6e4dc61c408dae",
+  "sources": {
+    "README.md": {
+      "sha256": "80e7962a463e984411dcadaf420029d63d3b46ad783001f7bc6e4dc61c408dae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.PrimeFin\nimport Mathlib.Data.Nat.Dist\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\ndef edgeRad (u v : ℕ) : ℕ := ∏ p ∈ (u * v).primeFactors, p\n\ndef radicalOption (a : ℕ → ℕ) (n x : ℕ) : Prop :=\n  0 < x ∧ (∀ j : ℕ, 1 ≤ j → j < n → a j ≠ x) ∧\n  1 < Nat.gcd x (a (n - 1)) ∧\n  ∀ j : ℕ, 1 ≤ j → j + 1 < n → edgeRad x (a (n - 1)) ≠ edgeRad (a j) (a (j + 1))\n\ndef nearestRadicalPrefix (a : ℕ → ℕ) (N : ℕ) : Prop :=\n  a 1 = 1 ∧ a 2 = 2 ∧\n  ∀ n : ℕ, 3 ≤ n → n ≤ N →\n    radicalOption a n (a n) ∧\n    ∀ x : ℕ, radicalOption a n x →\n      Nat.dist (a n) (a (n - 1)) < Nat.dist x (a (n - 1)) ∨\n      (Nat.dist (a n) (a (n - 1)) = Nat.dist x (a (n - 1)) ∧ a n ≤ x)\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, 1 ≤ n ∧\n    ∃ a : ℕ → ℕ, nearestRadicalPrefix a n ∧ a n = m\n",
+    "state": "preparing",
+    "target_digest": "8b1145d05250e85fb7f71c662e5a88ebed3b356760234df434d928afacb3619b"
+  },
+  "target_id": "proposition"
+}
