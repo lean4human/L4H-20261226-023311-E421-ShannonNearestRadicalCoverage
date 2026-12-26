@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8b1145d05250e85fb7f71c662e5a88ebed3b356760234df434d928afacb3619b",
-      "source": {
-        "revision": "5cf6cc3769a96c607e8782dc046ca3905707d2c1",
-        "path": "README.md",
-        "sha256": "80e7962a463e984411dcadaf420029d63d3b46ad783001f7bc6e4dc61c408dae",
-        "authors": [
-          "Scott R. Shannon"
-        ],
-        "locator": "Scott R. Shannon, OEIS A394421, revision eight, lines five through seven, the question about eventual coverage.",
-        "prior_credit": "Scott R. Shannon asked this question. Sudharsan Rajendiran stated the related least eligible rule in Lean and JohannesDav solved that version."
-      },
       "reading": {
         "en": {
           "statement": "Does every positive integer eventually occur in Shannon’s sequence choosing the nearest unused number that shares a nontrivial factor with the previous term and gives a new radical of their product?",
@@ -35,7 +23,43 @@
           "title": "香农相邻乘积根基互异的就近选数数列能否遍历所有正整数",
           "value": "需要确定在就近选数规则下，每个正整数是否都有有限的首次出现位置。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Both seeds count. The position may depend on the requested integer and has no prescribed upper bound.",
+        "correspondence": {
+          "conclusion": "Every positive integer ends some valid finite prefix.",
+          "correspondence": "Only the chosen prefix is needed to witness an occurrence. The strict distance comparison and the smaller value at equality make all prefixes agree where they overlap. The two seeds are also valid witnesses.",
+          "definitions": "Positive indices and values. A candidate is unused, shares a nontrivial factor with the preceding value and introduces a new product radical. Distance from the preceding value is minimized before the candidate itself.",
+          "hypotheses": "Start with $a(1)=1$ and $a(2)=2$. Write $\\operatorname{rad}(t)$ for the product of the distinct prime divisors of $t$. At step $n\\ge3$ put $u=a(n-1)$. Among unused positive integers $x$ with $\\gcd(x,u)>1$ and\n$$\\operatorname{rad}(xu)\\ne\\operatorname{rad}(a(j)a(j+1))\\quad(1\\le j\\le n-2),$$\nchoose one minimizing $|x-u|$. In a tie choose the smaller integer.",
+          "reviewer": "site-review-GOZLksJft5VcYtcb8ajKFERWsB3QwxvCenVfjIuY87o",
+          "scope": "Both seeds count. The position may depend on the requested integer and has no prescribed upper bound.",
+          "source_statement": "Does every positive integer eventually occur in Shannon’s sequence choosing the nearest unused number that shares a nontrivial factor with the previous term and gives a new radical of their product?"
+        },
+        "dependencies": "Positive integers, prime factors, finite products, greatest common divisors, natural distance and lists.",
+        "domains": "Positive indices and values. A candidate is unused, shares a nontrivial factor with the preceding value and introduces a new product radical. Distance from the preceding value is minimized before the candidate itself.",
+        "evidence": {
+          "audit_sha256": "53d222f0f794cdba69af7f3553f8ea0cf1e6651fd8f1e28018f9938cc890bb96",
+          "owner_pull_request": 1,
+          "proposal_sha256": "206769f3ed914a2dad2b361e880bbd27d32ed4a132dd1cd4c62899540fc4a9a7"
+        },
+        "nonvacuity": "A fresh prime larger than all values in the prefix times the preceding term gives an eligible candidate. Its new prime divisor distinguishes its product radical. The previous value is at least two after the seeds. The finite prefix predicate fixes the smaller value in each tie.",
+        "preparer": "site-publication-5cf6cc3769a96c607e8782dc046ca3905707d2c1",
+        "reviewer": "site-review-GOZLksJft5VcYtcb8ajKFERWsB3QwxvCenVfjIuY87o",
+        "source_sha256": "80e7962a463e984411dcadaf420029d63d3b46ad783001f7bc6e4dc61c408dae",
+        "target_digest": "8b1145d05250e85fb7f71c662e5a88ebed3b356760234df434d928afacb3619b"
+      },
+      "source": {
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A394421, revision eight, lines five through seven, the question about eventual coverage.",
+        "path": "README.md",
+        "prior_credit": "Scott R. Shannon asked this question. Sudharsan Rajendiran stated the related least eligible rule in Lean and JohannesDav solved that version.",
+        "revision": "5cf6cc3769a96c607e8782dc046ca3905707d2c1",
+        "sha256": "80e7962a463e984411dcadaf420029d63d3b46ad783001f7bc6e4dc61c408dae"
+      },
+      "state": "ready",
+      "target_digest": "8b1145d05250e85fb7f71c662e5a88ebed3b356760234df434d928afacb3619b"
     }
   }
 }
