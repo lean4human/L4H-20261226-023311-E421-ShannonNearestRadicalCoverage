@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-023311-E421-ShannonNearestRadicalCoverage",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8b1145d05250e85fb7f71c662e5a88ebed3b356760234df434d928afacb3619b",
+      "source": {
+        "revision": "5cf6cc3769a96c607e8782dc046ca3905707d2c1",
+        "path": "README.md",
+        "sha256": "80e7962a463e984411dcadaf420029d63d3b46ad783001f7bc6e4dc61c408dae",
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A394421, revision eight, lines five through seven, the question about eventual coverage.",
+        "prior_credit": "Scott R. Shannon asked this question. Sudharsan Rajendiran stated the related least eligible rule in Lean and JohannesDav solved that version."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every positive integer eventually occur in Shannon’s sequence choosing the nearest unused number that shares a nontrivial factor with the previous term and gives a new radical of their product?",
+          "title": "Does Shannon’s nearest unused sequence with distinct adjacent product radicals reach every positive integer",
+          "value": "Every positive integer needs a finite arrival time under the distance rule."
+        },
+        "zh": {
+          "statement": "香农的数列每次选择离前项最近的未用正整数，要求它与前项有非平凡公因子，且两者乘积的根基未曾出现。每个正整数最终都会出现吗？",
+          "title": "香农相邻乘积根基互异的就近选数数列能否遍历所有正整数",
+          "value": "需要确定在就近选数规则下，每个正整数是否都有有限的首次出现位置。"
+        }
+      }
+    }
+  }
 }
